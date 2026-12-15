@@ -270,5 +270,24 @@
   "howTitle": "How it works",
   "note": "This is screening, not diagnosis. Its job is to tell who should get tested first, not to replace a doctor.",
   "cta": "Start the screening"
+ },
+ "insights": {
+  "title": "Your result in charts",
+  "compare": "Your risk compared with the community average",
+  "you": "You",
+  "avg": "Community average",
+  "bmi": "Your body mass index",
+  "bmiBands": {
+   "under": "Underweight",
+   "normal": "Normal",
+   "over": "Overweight",
+   "obese": "Obese"
+  },
+  "trend": "How your risk changed across screenings",
+  "trendEmpty": "Screen again later to see how your risk changes.",
+  "raises": "raises risk",
+  "lowers": "lowers risk",
+  "above": "above average",
+  "below": "below average"
  }
 }

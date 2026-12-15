@@ -81,7 +81,8 @@ def run_screening(a: Answers) -> list[dict]:
     # Obesity: WHO BMI class decides "high"; the lifestyle model scores everyone else.
     b, bmi = MODELS["obesity"], bmi_of(a)
     score, factors = _score(b, uci_row(a))
-    bmi_factor = {"feature": "bmi", "label": "Body mass index", "value": bmi, "impact": 1.0 if bmi >= 30 else 0.0}
+    bmi_factor = {"feature": "bmi", "label": "Body mass index", "value": bmi,
+                  "impact": 1.0 if bmi >= 30 else 0.5 if bmi >= 25 else -0.5}  # WHO classes: obese / overweight / normal
     level = "high" if bmi >= 30 else "medium" if bmi >= 25 else _level(score, b)
     out.append({"condition": "obesity", "risk_score": round(max(score, 1.0 if bmi >= 30 else 0.0), 4),
                 "risk_level": level, "top_factors": [bmi_factor, *factors[:2]], "version": b["version"]})

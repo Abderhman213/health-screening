@@ -36,9 +36,25 @@ export default function RiskCard({ prediction }) {
         </div>
       </div>
 
-      <div className="p-3 rounded-sm bg-ai-bg border border-ai-border text-label text-ai">
-        <p className="flex items-center gap-2 font-medium mb-1"><Sparkles size={16} /> {t('result.factors')}</p>
-        <p>{top_factors.map(factorName).join(lang === 'ar' ? '، ' : ', ')}</p>
+      <div className="p-3 rounded-sm bg-ai-bg border border-ai-border">
+        <p className="flex items-center gap-2 font-medium mb-3 text-label text-ai"><Sparkles size={16} /> {t('result.factors')}</p>
+        <ul className="flex flex-col gap-2">
+          {top_factors.map((f) => {
+            const max = Math.max(...top_factors.map((x) => Math.abs(x.impact)), 0.001)
+            const up = f.impact > 0
+            return (
+              <li key={f.feature} className="text-caption">
+                <div className="flex justify-between gap-2 text-ink">
+                  <span>{factorName(f)}</span>
+                  <span className={up ? 'text-high' : 'text-low'}>{up ? t('insights.raises') : t('insights.lowers')}</span>
+                </div>
+                <div className="mt-1 h-2 rounded-full bg-surface overflow-hidden">
+                  <div className={`h-full rounded-full ${up ? 'bg-high' : 'bg-low'}`} style={{ inlineSize: `${Math.max((Math.abs(f.impact) / max) * 100, 6)}%` }} />
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
 
       <p className="text-label text-ink-2">{t(`result.advice.${risk_level}`)}</p>

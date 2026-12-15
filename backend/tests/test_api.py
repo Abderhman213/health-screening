@@ -89,3 +89,8 @@ def test_unknown_answers_are_accepted(client):
     assert r.status_code == 201, r.text
     diabetes = next(p for p in r.json()["predictions"] if p["condition"] == "diabetes")
     assert diabetes["top_factors"][0]["label"] != "Already diagnosed"
+
+
+def test_benchmarks_are_aggregates(client, admin_h):
+    r = client.get(f"{API}/benchmarks", headers=admin_h)
+    assert r.status_code == 200 and all(set(x) == {"condition", "avg_risk", "high_share", "n"} for x in r.json())

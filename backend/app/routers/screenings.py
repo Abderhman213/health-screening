@@ -2,7 +2,7 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import Response
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from ..db import DB
 from ..models import FollowUp, ModelVersion, Prediction, Screening, User
@@ -75,3 +75,14 @@ def report(screening_id: int, user: AnyUser, db: DB, lang: Literal["ar", "en"] =
     s = _allowed(screening_id, user, db, staff_ok=True)
     return Response(screening_pdf(s, lang), media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="screening-{s.id}.pdf"'})
+
+
+@router.get("/benchmarks")
+def benchmarks(_: AnyUser, db: DB):
+    """Community averages per condition, to compare one person's result with. Aggregates only."""
+    rows = db.execute(select(Prediction.condition, func.avg(Prediction.risk_score), func.count(Prediction.id))
+                      .group_by(Prediction.condition)).all()
+    high = dict(db.execute(select(Prediction.condition, func.count(Prediction.id))
+                           .where(Prediction.risk_level == "high").group_by(Prediction.condition)).all())
+    return [{"condition": c, "avg_risk": round(float(a), 4), "high_share": round(high.get(c, 0) / n, 4), "n": n}
+            for c, a, n in rows]

@@ -4,6 +4,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { api } from '../api'
 import { useAuth } from '../auth'
 import { downloadReport } from '../reports'
+import Insights from '../components/Insights'
 import RiskCard from '../components/RiskCard'
 import { Button, Disclaimer } from '../components/ui'
 import { useI18n } from '../i18n'
@@ -46,6 +47,7 @@ export default function Result() {
         {preds.map((p) => <RiskCard key={p.condition} prediction={p} />)}
       </div>
       <p className="text-caption text-ink-3">{t('result.aiNote')}</p>
+      <Insights screening={s} />
     </div>
   )
 }
