@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { api } from '../api'
 import { useAuth } from '../auth'
+import { downloadReport } from '../reports'
 import RiskCard from '../components/RiskCard'
 import { Button, Disclaimer } from '../components/ui'
 import { useI18n } from '../i18n'
@@ -10,7 +11,7 @@ import { useI18n } from '../i18n'
 const ORDER = ['diabetes', 'hypertension', 'cardiovascular', 'obesity']
 
 export default function Result() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { id } = useParams()
   const { state } = useLocation()
   const { token } = useAuth()
@@ -23,10 +24,7 @@ export default function Result() {
 
   const downloadPdf = async () => {
     setBusy(true)
-    const res = await api(`/screenings/${id}/report.pdf`, { token, raw: true })
-    const url = URL.createObjectURL(await res.blob())
-    const link = Object.assign(document.createElement('a'), { href: url, download: `screening-${id}.pdf` })
-    link.click(); URL.revokeObjectURL(url); setBusy(false)
+    try { await downloadReport(id, lang, token) } finally { setBusy(false) }
   }
 
   if (!s) return null

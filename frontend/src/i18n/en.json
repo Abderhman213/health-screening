@@ -7,7 +7,10 @@
   "newScreening": "New screening",
   "history": "My screenings",
   "logout": "Log out",
-  "language": "العربية"
+  "language": "العربية",
+  "staff": "Follow-up",
+  "dashboard": "Community",
+  "admin": "Admin"
  },
  "auth": {
   "login": "Log in",
@@ -190,5 +193,55 @@
   "empty": "You have no screenings yet.",
   "start": "Start your first screening",
   "open": "Open"
+ },
+ "staff": {
+  "title": "High-risk cases",
+  "subtitle": "Cases that need follow-up from the clinic",
+  "empty": "No open cases right now.",
+  "person": "Person",
+  "condition": "Condition",
+  "risk": "Risk",
+  "status": "Status",
+  "note": "Note",
+  "save": "Save",
+  "saved": "Saved",
+  "report": "Report",
+  "open": "Open",
+  "contacted": "Contacted",
+  "closed": "Closed",
+  "notePlaceholder": "e.g. Called and booked a visit"
+ },
+ "dash": {
+  "title": "Community health dashboard",
+  "subtitle": "Combined numbers only, no names",
+  "screenings": "Screenings",
+  "people": "People",
+  "highShare": "High-risk share",
+  "byCondition": "Risk level by condition",
+  "byAge": "High risk by age group",
+  "bySex": "High risk by sex",
+  "byMonth": "Screenings per month",
+  "count": "Count",
+  "highCount": "High risk",
+  "male": "Male",
+  "female": "Female",
+  "unknown": "Not given",
+  "empty": "Not enough screenings yet to show charts."
+ },
+ "admin": {
+  "title": "Admin",
+  "users": "Users",
+  "models": "Model versions",
+  "name": "Name",
+  "email": "Email",
+  "role": "Role",
+  "person": "Person",
+  "staff": "Staff",
+  "adminRole": "Admin",
+  "condition": "Condition",
+  "version": "Version",
+  "algorithm": "Model",
+  "active": "Active",
+  "activate": "Activate"
  }
 }

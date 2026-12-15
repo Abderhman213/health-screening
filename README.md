@@ -9,7 +9,14 @@ backend/   FastAPI: app/{routers,models,schemas,services/ml}, tests/
 frontend/  (phase 3)
 ```
 
-## Run with Docker (recommended)
+## Easiest way (Windows)
+
+1. Install Docker Desktop (once).
+2. Double-click **start.bat**: it starts Docker if needed, runs everything, and opens http://localhost:5173
+3. **stop.bat** stops it (your data is kept). **seed_demo.bat** adds 150 demo people for the dashboard.
+4. `python scripts/full_check.py` checks every part of the platform.
+
+## Run with Docker (manual)
 
 ```bash
 cp .env.example .env        # fill SECRET_KEY, POSTGRES_PASSWORD, FIRST_ADMIN_*

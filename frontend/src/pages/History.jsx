@@ -14,7 +14,7 @@ export default function History() {
   const [items, setItems] = useState(null)
   useEffect(() => { api('/screenings', { token }).then(setItems).catch(() => setItems([])) }, [token])
   if (items === null) return null
-  const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+  const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
   return (
     <div className="max-w-wizard mx-auto flex flex-col gap-6">
       <h1 className="text-h1 font-bold">{t('history.title')}</h1>

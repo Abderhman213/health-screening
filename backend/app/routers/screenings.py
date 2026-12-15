@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, HTTPException, status
 from fastapi.responses import Response
 from sqlalchemy import select
@@ -68,7 +70,8 @@ def get_screening(screening_id: int, user: AnyUser, db: DB):
 
 
 @router.get("/screenings/{screening_id}/report.pdf")
-def report(screening_id: int, user: AnyUser, db: DB):
+def report(screening_id: int, user: AnyUser, db: DB, lang: Literal["ar", "en"] = "en"):
+    """Individual report in Arabic or English (?lang=ar)."""
     s = _allowed(screening_id, user, db, staff_ok=True)
-    return Response(screening_pdf(s), media_type="application/pdf",
+    return Response(screening_pdf(s, lang), media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="screening-{s.id}.pdf"'})

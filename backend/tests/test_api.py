@@ -28,7 +28,9 @@ def test_screening_returns_four_scores(client):
         assert 0 <= p["risk_score"] <= 1 and p["risk_level"] in ("low", "medium", "high")
         assert 1 <= len(p["top_factors"]) <= 3
     assert "not a diagnosis" in body["disclaimer"]
-    assert client.get(f"{API}/screenings/{body['id']}/report.pdf", headers=h).content[:4] == b"%PDF"
+    for lang in ("en", "ar"):
+        pdf = client.get(f"{API}/screenings/{body['id']}/report.pdf?lang={lang}", headers=h)
+        assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
 
 
 def test_invalid_answers_rejected(client):

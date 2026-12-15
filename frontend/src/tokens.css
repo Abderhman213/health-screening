@@ -1,7 +1,7 @@
 /* Design tokens: the ONLY place colors, sizes and radii are defined.
    Each --color-*, --radius-*, --shadow-*, --font-* below also becomes a Tailwind utility
    (bg-primary-600, rounded-lg, shadow-md, font-ar ...). */
-@theme {
+@theme static {
   --color-*: initial;
   --color-white: #FFFFFF;
 
