@@ -9,3 +9,4 @@ dist/
 data_raw/
 *.XPT
 _archive/
+compose.log 
