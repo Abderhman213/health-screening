@@ -35,5 +35,5 @@ pytest -q                   # uses SQLite, no setup needed
 ## Automation
 
 - `ci.yml`: lint + backend tests on every push and pull request.
-- `ai-review.yml`: Claude reviews every pull request (needs repo secret `ANTHROPIC_API_KEY`).
+- `ai-review.yml`: Claude reviews every pull request (needs repo secret `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`, uses the Claude Pro/Max subscription, no API billing).
 - `sentry-autofix.yml`: a Sentry error becomes an issue labelled `sentry`; Claude opens a fix PR. Nothing is merged without review.
