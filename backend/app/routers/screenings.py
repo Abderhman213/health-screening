@@ -73,7 +73,9 @@ def get_screening(screening_id: int, user: AnyUser, db: DB):
 def report(screening_id: int, user: AnyUser, db: DB, lang: Literal["ar", "en"] = "en"):
     """Individual report in Arabic or English (?lang=ar)."""
     s = _allowed(screening_id, user, db, staff_ok=True)
-    return Response(screening_pdf(s, lang), media_type="application/pdf",
+    community = {c: float(a) for c, a in db.execute(
+        select(Prediction.condition, func.avg(Prediction.risk_score)).group_by(Prediction.condition)).all()}
+    return Response(screening_pdf(s, lang, community), media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="screening-{s.id}.pdf"'})
 
 
