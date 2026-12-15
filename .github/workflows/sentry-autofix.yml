@@ -1,0 +1,33 @@
+# Sentry (GitHub integration) opens an issue labelled "sentry" for each new error.
+# This job asks Claude to find the cause and open a pull request with a fix.
+# The PR is never merged automatically: a human reviews it, and CI + AI review run on it.
+name: Sentry error -> fix PR
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  fix:
+    if: contains(github.event.issue.labels.*.name, 'sentry')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Issue #${{ github.event.issue.number }} in ${{ github.repository }} is an error reported by Sentry:
+            ${{ github.event.issue.title }}
+
+            Read the issue (gh issue view ${{ github.event.issue.number }}), find the root cause in the code,
+            fix it, and add a test that fails before the fix and passes after it.
+            Run the backend tests (cd backend && pytest -q).
+            Open a pull request that says "Fixes #${{ github.event.issue.number }}" and explains the cause.
+            Never delete files, never force-push, never merge, never touch .env or secrets.
+          claude_args: |
+            --allowedTools "Edit,Read,Write,Bash(gh issue view:*),Bash(gh pr create:*),Bash(git checkout -b:*),Bash(git add:*),Bash(git commit:*),Bash(git push origin:*),Bash(cd backend && pytest:*),Bash(pytest:*)"
