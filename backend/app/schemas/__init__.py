@@ -26,6 +26,8 @@ class UserOut(BaseModel):
     name: str
     email: str
     role: str
+    age: int | None = None
+    sex: str | None = None
     consented_at: datetime | None = None
 
 

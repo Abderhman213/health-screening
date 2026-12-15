@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html { background: var(--color-canvas); color: var(--color-ink); }
+html[lang="ar"] body { font-family: var(--font-ar); }
+html[lang="en"] body { font-family: var(--font-en); }
+body { font-size: var(--text-body); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* numbers and units always read left to right, even in Arabic */
+.num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; font-family: var(--font-en); }
+/* arrows point "forward" in either language */
+[dir="rtl"] .flip { transform: scaleX(-1); }
+.h-control-sm { block-size: var(--control-sm); }
+.h-control-md { block-size: var(--control-md); }
+.h-control-lg { block-size: var(--control-lg); }
+.border-focus { border-width: var(--border-focus); }

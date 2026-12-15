@@ -1,0 +1,194 @@
+{
+ "app": {
+  "name": "Wiqaya",
+  "tagline": "Quick AI health screening"
+ },
+ "nav": {
+  "newScreening": "New screening",
+  "history": "My screenings",
+  "logout": "Log out",
+  "language": "العربية"
+ },
+ "auth": {
+  "login": "Log in",
+  "register": "Create account",
+  "name": "Name",
+  "email": "Email",
+  "password": "Password",
+  "age": "Age",
+  "sex": "Sex",
+  "noAccount": "No account yet?",
+  "haveAccount": "Have an account?",
+  "wrong": "Wrong email or password",
+  "exists": "This email is already registered",
+  "passwordHint": "At least 8 characters"
+ },
+ "consent": {
+  "title": "Before we start",
+  "body": "This screening uses your answers to estimate the risk of 4 conditions: diabetes, high blood pressure, heart disease and obesity. The result is a screening, not a diagnosis. Your answers are saved in your account, and the university clinic team may see them if a result is high so they can follow up with you. Public reports show combined numbers only, never names.",
+  "agree": "I agree, start the screening"
+ },
+ "wizard": {
+  "step": "Step {n} of {total}",
+  "next": "Next",
+  "back": "Back",
+  "submit": "See my results",
+  "sending": "Calculating...",
+  "steps": {
+   "about": "About you",
+   "health": "Your health",
+   "habits": "Your habits",
+   "food": "Food and daily life"
+  }
+ },
+ "q": {
+  "age": "How old are you?",
+  "sex": "Sex",
+  "height_cm": "Height",
+  "weight_kg": "Weight",
+  "general_health": "How would you rate your general health?",
+  "diabetes_known": "Has a doctor ever told you that you have diabetes or prediabetes?",
+  "high_cholesterol": "Has a doctor ever told you that your cholesterol is high?",
+  "kidney_disease": "Do you have kidney disease?",
+  "smoking": "Smoking",
+  "physically_active": "Did you do any exercise or physical activity in the past month?",
+  "activity_days": "How many days a week do you exercise?",
+  "heavy_alcohol": "Do you drink a lot of alcohol?",
+  "alcohol_freq": "How often do you drink alcohol?",
+  "screen_hours": "How many hours a day do you spend on screens?",
+  "transport": "How do you usually get around?",
+  "family_history_overweight": "Does anyone in your family have overweight?",
+  "high_calorie_food_often": "Do you often eat high-calorie food?",
+  "vegetables_freq": "How often do you eat vegetables?",
+  "main_meals": "How many main meals a day?",
+  "snacking": "Do you eat between meals?",
+  "water_litres": "How much water do you drink a day?",
+  "monitors_calories": "Do you track the calories you eat?"
+ },
+ "opt": {
+  "male": "Male",
+  "female": "Female",
+  "yes": "Yes",
+  "no": "No",
+  "unknown": "I don't know",
+  "gh": {
+   "1": "Excellent",
+   "2": "Very good",
+   "3": "Good",
+   "4": "Fair",
+   "5": "Poor"
+  },
+  "smoking": {
+   "never": "Never smoked",
+   "former": "Used to smoke",
+   "current": "Smoke now"
+  },
+  "days": {
+   "0": "None",
+   "1": "1–2 days",
+   "2": "2–4 days",
+   "3": "4 days or more"
+  },
+  "freq": {
+   "no": "No",
+   "Sometimes": "Sometimes",
+   "Frequently": "Often",
+   "Always": "Always"
+  },
+  "screen": {
+   "0": "Under 2 hours",
+   "1": "2–5 hours",
+   "2": "Over 5 hours"
+  },
+  "transport": {
+   "Walking": "Walking",
+   "Bike": "Bike",
+   "Public_Transportation": "Public transport",
+   "Automobile": "Car",
+   "Motorbike": "Motorbike"
+  },
+  "veg": {
+   "1": "Rarely",
+   "2": "Sometimes",
+   "3": "Always"
+  },
+  "meals": {
+   "1": "One",
+   "2": "Two",
+   "3": "Three",
+   "4": "More than three"
+  },
+  "water": {
+   "1": "Under 1 L",
+   "2": "1–2 L",
+   "3": "Over 2 L"
+  }
+ },
+ "units": {
+  "years": "years",
+  "cm": "cm",
+  "kg": "kg"
+ },
+ "errors": {
+  "required": "Please answer this question",
+  "range": "Enter a number between {min} and {max}",
+  "network": "Could not reach the server, please try again"
+ },
+ "result": {
+  "title": "Your screening results",
+  "bmi": "Body mass index",
+  "factors": "What affected this result most",
+  "disclaimer": "This is a screening result, not a diagnosis. If any result is high, please see a doctor.",
+  "seeDoctor": "High result: visit the university clinic or a doctor",
+  "prevention": "How to lower your risk",
+  "pdf": "Download PDF report",
+  "again": "New screening",
+  "aiNote": "This explanation comes from the AI model",
+  "level": {
+   "low": "Low",
+   "medium": "Medium",
+   "high": "High"
+  },
+  "cond": {
+   "diabetes": "Diabetes",
+   "hypertension": "High blood pressure",
+   "cardiovascular": "Heart and blood vessels",
+   "obesity": "Obesity"
+  },
+  "advice": {
+   "low": "Keep your healthy habits and repeat the screening every year.",
+   "medium": "Some risk factors can be changed. Talk to the university clinic at your next visit.",
+   "high": "Please book a visit with a doctor soon."
+  },
+  "factorLabels": {},
+  "tips": {
+   "diabetes": [
+    "Walk or move for 30 minutes most days",
+    "Cut down on sugar, white bread and sweet drinks",
+    "Get a fasting blood sugar test once a year"
+   ],
+   "hypertension": [
+    "Eat less salt and processed food",
+    "Stay active and keep a healthy weight",
+    "Check your blood pressure every few months"
+   ],
+   "cardiovascular": [
+    "Stop smoking: it is the single most important step",
+    "Eat vegetables and fruit, less saturated fat",
+    "Get cholesterol and blood pressure checked regularly"
+   ],
+   "obesity": [
+    "Snack less and cut high-calorie food",
+    "Drink enough water and reduce screen time",
+    "Add exercise days gradually"
+   ]
+  },
+  "hideTips": "Hide tips"
+ },
+ "history": {
+  "title": "My screenings",
+  "empty": "You have no screenings yet.",
+  "start": "Start your first screening",
+  "open": "Open"
+ }
+}
