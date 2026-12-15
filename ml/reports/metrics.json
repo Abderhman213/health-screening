@@ -3,13 +3,13 @@
     "chosen": "xgboost",
     "test_set": "brfss2022",
     "threshold": 0.1519,
-    "threshold_high": 0.4057,
+    "threshold_high": 0.4054,
     "test": {
-      "roc_auc": 0.7981,
-      "recall": 0.7916,
-      "precision": 0.3079,
-      "f1": 0.4434,
-      "brier": 0.1125,
+      "roc_auc": 0.7985,
+      "recall": 0.7922,
+      "precision": 0.3087,
+      "f1": 0.4443,
+      "brier": 0.1124,
       "n": 444045,
       "positives": 71487,
       "calibration": {
@@ -21,120 +21,120 @@
           0.095,
           0.135,
           0.186,
-          0.247,
+          0.248,
           0.33,
-          0.486
+          0.487
         ],
         "observed": [
           0.011,
           0.02,
-          0.036,
+          0.035,
           0.06,
-          0.094,
-          0.136,
-          0.185,
-          0.247,
-          0.334,
-          0.486
+          0.096,
+          0.133,
+          0.188,
+          0.245,
+          0.335,
+          0.487
         ]
       }
     },
     "validation_roc_auc": {
-      "logistic_regression": 0.7868,
-      "random_forest": 0.7928,
-      "xgboost": 0.7956
+      "logistic_regression": 0.7872,
+      "random_forest": 0.7931,
+      "xgboost": 0.7965
     }
   },
   "cardiovascular": {
     "chosen": "xgboost",
     "test_set": "brfss2022",
-    "threshold": 0.113,
-    "threshold_high": 0.4227,
+    "threshold": 0.1125,
+    "threshold_high": 0.4229,
     "test": {
-      "roc_auc": 0.8228,
-      "recall": 0.7838,
-      "precision": 0.269,
-      "f1": 0.4006,
-      "brier": 0.0871,
+      "roc_auc": 0.8243,
+      "recall": 0.7859,
+      "precision": 0.2698,
+      "f1": 0.4017,
+      "brier": 0.0869,
       "n": 439952,
       "positives": 52256,
       "calibration": {
         "predicted": [
-          0.006,
+          0.005,
           0.01,
           0.017,
           0.028,
-          0.046,
+          0.045,
           0.072,
           0.111,
           0.166,
-          0.247,
-          0.413
+          0.248,
+          0.415
         ],
         "observed": [
           0.006,
-          0.012,
+          0.011,
           0.017,
-          0.031,
-          0.049,
+          0.029,
+          0.05,
           0.081,
           0.122,
-          0.179,
+          0.18,
           0.265,
-          0.426
+          0.427
         ]
       }
     },
     "validation_roc_auc": {
-      "logistic_regression": 0.8188,
-      "random_forest": 0.8193,
-      "xgboost": 0.8218
+      "logistic_regression": 0.8201,
+      "random_forest": 0.8203,
+      "xgboost": 0.8228
     }
   },
   "hypertension": {
     "chosen": "xgboost",
     "test_set": "train_years_holdout",
-    "threshold": 0.3637,
-    "threshold_high": 0.3637,
+    "threshold": 0.3655,
+    "threshold_high": 0.3655,
     "test": {
-      "roc_auc": 0.806,
-      "recall": 0.8037,
-      "precision": 0.6148,
-      "f1": 0.6966,
-      "brier": 0.1755,
+      "roc_auc": 0.8067,
+      "recall": 0.8045,
+      "precision": 0.6158,
+      "f1": 0.6976,
+      "brier": 0.1752,
       "n": 244000,
       "positives": 99262,
       "calibration": {
         "predicted": [
-          0.044,
-          0.1,
-          0.171,
-          0.255,
-          0.347,
-          0.44,
+          0.042,
+          0.099,
+          0.17,
+          0.256,
+          0.348,
+          0.441,
           0.531,
-          0.623,
-          0.719,
+          0.624,
+          0.72,
           0.836
         ],
         "observed": [
-          0.046,
-          0.102,
-          0.171,
-          0.255,
-          0.342,
-          0.447,
-          0.53,
-          0.624,
+          0.043,
+          0.099,
+          0.172,
+          0.258,
+          0.34,
+          0.446,
+          0.531,
+          0.625,
           0.716,
-          0.837
+          0.838
         ]
       }
     },
     "validation_roc_auc": {
-      "logistic_regression": 0.8005,
-      "random_forest": 0.8033,
-      "xgboost": 0.8062
+      "logistic_regression": 0.8006,
+      "random_forest": 0.8035,
+      "xgboost": 0.8067
     }
   },
   "obesity": {

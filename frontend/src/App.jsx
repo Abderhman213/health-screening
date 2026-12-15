@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import { useAuth } from './auth'
 import Layout from './components/Layout'
 import { Login, Register } from './pages/Auth'
+import About from './pages/About'
 import Admin from './pages/Admin'
 import Consent from './pages/Consent'
 import Dashboard from './pages/Dashboard'
@@ -22,7 +23,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Navigate to="/screening" replace />} />
+        <Route index element={<About />} />
+        <Route path="about" element={<About />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
         <Route path="consent" element={<Private><Consent /></Private>} />

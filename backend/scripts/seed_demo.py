@@ -36,6 +36,8 @@ def random_answers(rng: random.Random) -> Answers:
         general_health=rng.choices([1, 2, 3, 4, 5], [3, 4, 4, 2 if risky else 1, 1 if risky else 0.2])[0],
         kidney_disease=rng.random() < 0.02, diabetes_known=rng.random() < (0.02 if age < 30 else 0.12),
         high_cholesterol=rng.choice([True, False, False, None]) if age > 30 else rng.choice([False, None]),
+        poor_mental_days=rng.choice([0, 0, 0, 2, 5, 10, 15, 30]) if rng.random() > 0.1 else None,
+        depression_known=rng.choices([True, False, None], [1, 8, 1])[0],
         family_history_overweight=rng.random() < 0.5, high_calorie_food_often=rng.random() < (0.8 if risky else 0.5),
         vegetables_freq=rng.choice([1, 2, 2, 3]), main_meals=rng.choice([2, 3, 3, 4]),
         snacking=rng.choice(["Sometimes", "Sometimes", "Frequently", "no", "Always"]),

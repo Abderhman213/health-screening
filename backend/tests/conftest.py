@@ -42,7 +42,7 @@ def make_person(client, email):
 ANSWERS = {
     "age": 52, "sex": "male", "height_cm": 172, "weight_kg": 98, "smoking": "current", "physically_active": False,
     "heavy_alcohol": False, "general_health": 4, "kidney_disease": False, "diabetes_known": False,
-    "high_cholesterol": True, "family_history_overweight": True, "high_calorie_food_often": True,
+    "high_cholesterol": True, "poor_mental_days": 12, "depression_known": False, "family_history_overweight": True, "high_calorie_food_often": True,
     "vegetables_freq": 1, "main_meals": 3, "snacking": "Frequently", "water_litres": 1, "monitors_calories": False,
     "activity_days": 0, "screen_hours": 2, "alcohol_freq": "Sometimes", "transport": "Automobile",
 }

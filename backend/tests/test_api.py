@@ -79,3 +79,13 @@ def test_admin_models_list_and_activate(client, admin_h):
     assert len(models) == 4
     r = client.post(f"{API}/admin/models", json={"model_id": models[0]["id"]}, headers=admin_h)
     assert r.json()["is_active"] is True
+
+
+def test_unknown_answers_are_accepted(client):
+    h = make_person(client, "unknown@example.com")
+    client.post(f"{API}/auth/consent", headers=h)
+    body = {**ANSWERS, "diabetes_known": None, "high_cholesterol": None, "poor_mental_days": None, "depression_known": None}
+    r = client.post(f"{API}/screenings", json=body, headers=h)
+    assert r.status_code == 201, r.text
+    diabetes = next(p for p in r.json()["predictions"] if p["condition"] == "diabetes")
+    assert diabetes["top_factors"][0]["label"] != "Already diagnosed"

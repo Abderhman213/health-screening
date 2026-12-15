@@ -28,7 +28,7 @@ from feature_map import CONDITIONS
 SEED, TARGET_RECALL = 42, 0.80
 TRAIN_YEARS = (2021, 2023, 2024, 2025)
 HERE = Path(__file__).parent
-VERSION = "2.0.0"
+VERSION = "3.0.0"
 
 
 def candidates():

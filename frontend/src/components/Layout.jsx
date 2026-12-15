@@ -1,4 +1,4 @@
-import { ClipboardCheck, History, Languages, LayoutDashboard, LogOut, Settings, ShieldPlus, Stethoscope } from 'lucide-react'
+import { ClipboardCheck, Info, History, Languages, LayoutDashboard, LogOut, Settings, ShieldPlus, Stethoscope } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../auth'
 import { useI18n } from '../i18n'
@@ -16,6 +16,8 @@ export default function Layout() {
             <ShieldPlus size={24} /> {t('app.name')}
           </Link>
           <nav className="flex items-center gap-1">
+            <NavLink to="/about" className={link}><Info size={16} /><span className="hidden sm:inline">{t('nav.about')}</span></NavLink>
+            {!user && <NavLink to="/login" className={link}>{t('auth.login')}</NavLink>}
             {user && <NavLink to="/screening" className={link}><Stethoscope size={16} /><span className="hidden sm:inline">{t('nav.newScreening')}</span></NavLink>}
             {user && <NavLink to="/history" className={link}><History size={16} /><span className="hidden sm:inline">{t('nav.history')}</span></NavLink>}
             {['staff', 'admin'].includes(user?.role) && <NavLink to="/staff" className={link}><ClipboardCheck size={16} /><span className="hidden md:inline">{t('nav.staff')}</span></NavLink>}

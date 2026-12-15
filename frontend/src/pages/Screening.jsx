@@ -19,9 +19,13 @@ const STEPS = (t) => [
   ] },
   { key: 'health', fields: [
     { name: 'general_health', options: [1, 2, 3, 4, 5].map((v) => ({ value: v, label: t(`opt.gh.${v}`) })) },
-    { name: 'diabetes_known', options: yesNo(t) },
+    { name: 'diabetes_known', optional: true, options: [...yesNo(t), { value: null, label: t('opt.unknown') }] },
     { name: 'high_cholesterol', optional: true, options: [...yesNo(t), { value: null, label: t('opt.unknown') }] },
     { name: 'kidney_disease', options: yesNo(t) },
+  ] },
+  { key: 'mind', hint: t('q.mindHint'), fields: [
+    { name: 'poor_mental_days', type: 'number', unit: t('units.days'), min: 0, max: 30, optional: true },
+    { name: 'depression_known', optional: true, options: [...yesNo(t), { value: null, label: t('opt.unknown') }] },
   ] },
   { key: 'habits', fields: [
     { name: 'smoking', options: list(t, 'smoking', ['never', 'former', 'current']) },
@@ -64,7 +68,7 @@ export default function Screening() {
       const v = a[f.name]
       if (f.type === 'number') {
         const n = Number(v)
-        if (v === '' || v === undefined) e[f.name] = t('errors.required')
+        if (v === '' || v === undefined) { if (!f.optional) e[f.name] = t('errors.required') }
         else if (Number.isNaN(n) || n < f.min || n > f.max) e[f.name] = t('errors.range', { min: f.min, max: f.max })
       } else if (v === undefined && !f.optional) e[f.name] = t('errors.required')
     }
@@ -77,7 +81,9 @@ export default function Screening() {
     if (i < steps.length - 1) { setI(i + 1); window.scrollTo({ top: 0 }); return }
     setBusy(true); setNetErr('')
     const body = { ...a, age: Number(a.age), height_cm: Number(a.height_cm), weight_kg: Number(a.weight_kg),
-                   high_cholesterol: a.high_cholesterol ?? null }
+                   high_cholesterol: a.high_cholesterol ?? null, diabetes_known: a.diabetes_known ?? null,
+                   depression_known: a.depression_known ?? null,
+                   poor_mental_days: a.poor_mental_days === '' || a.poor_mental_days === undefined ? null : Number(a.poor_mental_days) }
     try {
       const res = await api('/screenings', { method: 'POST', body, token })
       nav(`/results/${res.id}`, { state: res })
@@ -90,6 +96,7 @@ export default function Screening() {
       <ProgressBar value={(i + 1) / steps.length}
         label={`${t('wizard.step', { n: i + 1, total: steps.length })}: ${t(`wizard.steps.${step.key}`)}`} />
       <Card className="p-6 sm:p-8 flex flex-col gap-8">
+        {step.hint && <p className="text-label text-ink-2 p-3 rounded-sm bg-subtle">{step.hint}</p>}
         {step.fields.map((f) => (
           <div key={f.name}>
             <Label htmlFor={f.name}>{t(`q.${f.name}`)}</Label>

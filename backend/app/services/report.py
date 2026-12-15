@@ -39,7 +39,8 @@ TEXT = {
                    "Family history of overweight": "وزن العيلة", "High-calorie food": "الأكل عالي السعرات",
                    "Vegetables": "الخضار", "Main meals a day": "عدد الوجبات", "Snacking": "الأكل بين الوجبات",
                    "Smoking": "التدخين", "Water a day": "المية", "Calorie monitoring": "متابعة السعرات",
-                   "Screen time": "الشاشات", "Alcohol": "الكحول", "Transport": "التنقل"},
+                   "Screen time": "الشاشات", "Alcohol": "الكحول", "Transport": "التنقل",
+                   "Mental health": "الصحة النفسية", "Depression": "الاكتئاب"},
     },
 }
 

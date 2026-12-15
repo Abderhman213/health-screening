@@ -42,8 +42,10 @@ class Answers(BaseModel):
     heavy_alcohol: bool
     general_health: int = Field(ge=1, le=5, description="1 excellent .. 5 poor")
     kidney_disease: bool
-    diabetes_known: bool
+    diabetes_known: bool | None = None  # None = doesn't know
     high_cholesterol: bool | None = None
+    poor_mental_days: int | None = Field(default=None, ge=0, le=30, description="days of poor mental health (stress, depression, emotional problems) in the past 30")
+    depression_known: bool | None = None  # ever told by a doctor: depression; None = doesn't know
     family_history_overweight: bool
     high_calorie_food_often: bool
     vegetables_freq: int = Field(ge=1, le=3, description="1 never .. 3 always")

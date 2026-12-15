@@ -10,7 +10,8 @@
   "language": "العربية",
   "staff": "Follow-up",
   "dashboard": "Community",
-  "admin": "Admin"
+  "admin": "Admin",
+  "about": "About"
  },
  "auth": {
   "login": "Log in",
@@ -28,7 +29,7 @@
  },
  "consent": {
   "title": "Before we start",
-  "body": "This screening uses your answers to estimate the risk of 4 conditions: diabetes, high blood pressure, heart disease and obesity. The result is a screening, not a diagnosis. Your answers are saved in your account, and the university clinic team may see them if a result is high so they can follow up with you. Public reports show combined numbers only, never names.",
+  "body": "This screening uses your answers, including optional mental health questions, to estimate the risk of 4 conditions: diabetes, high blood pressure, heart disease and obesity. The result is a screening, not a diagnosis. Your answers are saved in your account, and the university clinic team may see them if a result is high so they can follow up with you. Public reports show combined numbers only, never names.",
   "agree": "I agree, start the screening"
  },
  "wizard": {
@@ -41,7 +42,8 @@
    "about": "About you",
    "health": "Your health",
    "habits": "Your habits",
-   "food": "Food and daily life"
+   "food": "Food and daily life",
+   "mind": "Your mental health"
   }
  },
  "q": {
@@ -66,7 +68,10 @@
   "main_meals": "How many main meals a day?",
   "snacking": "Do you eat between meals?",
   "water_litres": "How much water do you drink a day?",
-  "monitors_calories": "Do you track the calories you eat?"
+  "monitors_calories": "Do you track the calories you eat?",
+  "poor_mental_days": "In the past 30 days, on how many days was your mental health not good? (stress, depression, emotional problems)",
+  "depression_known": "Has a doctor ever told you that you have depression?",
+  "mindHint": "These questions are optional. Leave them empty if you prefer not to answer."
  },
  "opt": {
   "male": "Male",
@@ -130,7 +135,8 @@
  "units": {
   "years": "years",
   "cm": "cm",
-  "kg": "kg"
+  "kg": "kg",
+  "days": "days"
  },
  "errors": {
   "required": "Please answer this question",
@@ -243,5 +249,26 @@
   "algorithm": "Model",
   "active": "Active",
   "activate": "Activate"
+ },
+ "about": {
+  "title": "Why this platform?",
+  "problemTitle": "The problem",
+  "problem": "Diabetes and high blood pressure don't hurt at first. Many people have them and don't know, because they only see a doctor or get tested when they feel ill. Testing a whole university is costly and impractical.",
+  "stat1": "62%",
+  "stat1Text": "of people with diabetes in Egypt are undiagnosed",
+  "stat1Src": "IDF Diabetes Atlas",
+  "stat2": "56%",
+  "stat2Text": "of Egyptian adults with high blood pressure did not know it",
+  "stat2Src": "Egyptian Health Issues Survey",
+  "solutionTitle": "The solution",
+  "solution": "In two minutes, with no tests and no cost, the platform ranks people by their risk of 4 conditions, so the people at high risk are the ones who get tested early, before the problem grows.",
+  "how": [
+   "Answer simple questions about your body, habits and mental health",
+   "4 AI models, trained on more than 1.6 million people, estimate your risk",
+   "See your result and its main reasons; if the risk is high, the clinic follows up with you"
+  ],
+  "howTitle": "How it works",
+  "note": "This is screening, not diagnosis. Its job is to tell who should get tested first, not to replace a doctor.",
+  "cta": "Start the screening"
  }
 }

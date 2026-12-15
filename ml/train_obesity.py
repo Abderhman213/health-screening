@@ -44,7 +44,7 @@ pva = m.predict_proba(Xva)[:, 1]
 thr = threshold_for_recall(yva, pva)
 thr_high = threshold_for_precision(yva, pva, 0.5, floor=thr)
 metrics = evaluate(yte, m.predict_proba(Xte)[:, 1], thr)
-joblib.dump({"condition": "obesity", "version": "2.0.0", "algorithm": best,
+joblib.dump({"condition": "obesity", "version": "3.0.0", "algorithm": best,
              "pipeline": m, "features": CAT + NUM, "threshold": thr, "threshold_high": thr_high, "metrics": metrics,
              "test_set": "uci_obesity_holdout", "background": Xtr.sample(100, random_state=SEED)},
             HERE / "models/obesity.joblib")

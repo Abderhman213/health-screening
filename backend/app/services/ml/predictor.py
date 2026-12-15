@@ -70,7 +70,7 @@ def run_screening(a: Answers) -> list[dict]:
     out, row = [], brfss_row(a)
     for cond in BRFSS_CONDITIONS:
         b = MODELS[cond]
-        if cond == "diabetes" and a.diabetes_known:
+        if cond == "diabetes" and a.diabetes_known is True:
             out.append({"condition": cond, "risk_score": 1.0, "risk_level": "high", "version": b["version"],
                         "top_factors": [{"feature": "diabetes", "label": "Already diagnosed", "value": 1.0, "impact": 1.0}]})
             continue
