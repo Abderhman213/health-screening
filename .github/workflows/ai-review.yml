@@ -1,7 +1,11 @@
 name: AI code review
+# Turned off (needs a Claude token). To turn on again, restore the trigger below.
+# on:
+#   pull_request:
+#     types: [opened, synchronize, ready_for_review, reopened]
+
 on:
-  pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
+  workflow_dispatch:
 
 jobs:
   review:

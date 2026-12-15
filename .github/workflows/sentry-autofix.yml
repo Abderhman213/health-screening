@@ -2,9 +2,13 @@
 # This job asks Claude to find the cause and open a pull request with a fix.
 # The PR is never merged automatically: a human reviews it, and CI + AI review run on it.
 name: Sentry error -> fix PR
+# Turned off (needs a Claude token). To turn on again, restore the trigger below.
+# on:
+#   issues:
+#     types: [opened, labeled]
+
 on:
-  issues:
-    types: [opened, labeled]
+  workflow_dispatch:
 
 jobs:
   fix:
